@@ -1,0 +1,215 @@
+#!/usr/bin/env python3
+"""Poptavhsky – hlídač poptávek a nabídek pro VHS / OSVČ remote.
+
+Projde veřejné stránky (Jobs.cz, Prace.cz, Freelancer.cz, freelancermap.de,
+dasauge.de), vyfiltruje relevantní položky podle config.json a zapíše je do
+docs/items.json (paměť) a docs/data.js (data pro webové rozhraní docs/index.html).
+
+Použití:   python poptavhsky.py
+Závislosti: pip install -r requirements.txt
+"""
+import json, re, sys, time
+from datetime import datetime, timedelta
+from pathlib import Path
+from urllib.parse import quote_plus, urljoin
+
+import requests
+from bs4 import BeautifulSoup
+
+HERE = Path(__file__).parent
+DOCS = HERE / "docs"
+DOCS.mkdir(exist_ok=True)
+CFG = json.loads((HERE / "config.json").read_text(encoding="utf8"))
+STORE = DOCS / "items.json"
+KEEP_DAYS = 30  # jak dlouho držet položku, která zmizela z webu
+UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) Chrome/124 Safari/537.36",
+      "Accept-Language": "cs,de;q=0.8,en;q=0.7"}
+REMOTE_RE = re.compile(r"z domova|home ?office|remote|na ičo|\bičo\b|freelanc|externí", re.I)
+PARTIAL_RE = re.compile(r"teil-?home ?office|hybrid|částečně z domova|občas z domova", re.I)
+
+
+def is_remote(text):
+    return bool(REMOTE_RE.search(PARTIAL_RE.sub(" ", text)))
+
+
+def get(url):
+    try:
+        r = requests.get(url, headers=UA, timeout=25)
+        r.raise_for_status()
+        time.sleep(1.0)  # buď k webům slušný
+        return BeautifulSoup(r.text, "html.parser")
+    except Exception as e:  # jeden spadlý zdroj nesmí shodit zbytek
+        print(f"  ! {url}: {e}", file=sys.stderr)
+        return None
+
+
+def clean(t):
+    return re.sub(r"\s+", " ", t or "").strip()
+
+
+def snippet(title, text):
+    """Detail bez opakování titulku na začátku."""
+    return clean(clean(text).replace(title, " ", 1))[:260]
+
+
+# ---------- zdroje ----------
+def jobs_cz(q):
+    s = get(f"https://www.jobs.cz/prace/?q%5B%5D={quote_plus(q)}")
+    for a in (s.select("article.SearchResultCard") if s else []):
+        link = a.select_one("a[data-link='jd-detail']")
+        if link:
+            t = clean(link.get_text())
+            yield dict(source="Jobs.cz", title=t, url=link["href"].split("?")[0],
+                       detail=snippet(t, a.get_text(" ")))
+
+
+def prace_cz(q):
+    s = get(f"https://www.prace.cz/hledat/?q={quote_plus(q)}")
+    seen = set()
+    for a in (s.select("a[href*='/nabidka/']") if s else []):
+        href = urljoin("https://www.prace.cz", a["href"]).split("?")[0]
+        t = clean(a.get_text())
+        if href in seen or len(t) < 4:
+            continue
+        seen.add(href)
+        box = a.find_parent("article") or a.find_parent("li") or a
+        yield dict(source="Prace.cz", title=t, url=href, detail=snippet(t, box.get_text(" ")))
+
+
+def freelancer_cz(cat):
+    s = get(f"https://www.freelancer.cz/jobs/{cat}/")
+    seen = set()
+    for a in (s.select("a[href*='/projects/']") if s else []):
+        href = urljoin("https://www.freelancer.cz", a["href"]).split("?")[0]
+        t = clean(a.get_text())
+        if href in seen or len(t) < 6 or "Zveřejnit" in t or href.count("/") < 5:
+            continue
+        seen.add(href)
+        box = a.find_parent("div", class_=re.compile("JobSearchCard|card", re.I)) or a.parent
+        yield dict(source="Freelancer.cz", title=t, url=href, detail=snippet(t, box.get_text(" ")))
+
+
+def freelancermap_de(path):
+    # path: kategorie ("grafikdesign-und-kreativdienste") nebo hledání ("?query=video")
+    sep = "" if path.startswith("?") else "/"
+    s = get(f"https://www.freelancermap.de/projekte{sep}{path}")
+    seen = set()
+    for a in (s.select("a[href^='/projekt/']") if s else []):
+        h = a["href"].split("?")[0]
+        t = clean(a.get_text())
+        if h in seen or len(t) < 6:
+            continue
+        seen.add(h)
+        box = a.find_parent("div", class_="project-card") or a.parent
+        yield dict(source="freelancermap.de", title=t,
+                   url="https://www.freelancermap.de" + h, detail=snippet(t, box.get_text(" ")))
+
+
+def dasauge_de():
+    s = get("https://dasauge.de/jobs")
+    seen = set()
+    for a in (s.select("a[href^='/jobs/']") if s else []):
+        h = a["href"].split("?")[0]
+        t = clean(a.get_text())
+        if h in seen or h in ("/jobs/faq", "/jobs/feed") or len(t) < 6:
+            continue
+        seen.add(h)
+        box = a.find_parent("div", class_="group") or a.find_parent("article") or a.parent
+        yield dict(source="dasauge.de", title=t, url="https://dasauge.de" + h,
+                   detail=snippet(t, box.get_text(" ")))
+
+
+# ---------- strukturované údaje ----------
+SALARY_RE = re.compile(r"\d[\d\s\u00a0\u200d\u200b–\-]*\d\s*(?:Kč|€|EUR|CZK)(?:\s*/\s*(?:měsíc|hodinu|hodina|h))?")
+LABEL_RE = {
+    "location": re.compile(r"Lokalita\s*:\s*(.+?)\s+(?=Název firmy|Typ úvazku|Plat\b|$)"),
+    "company": re.compile(r"Název firmy\s*:\s*(.+?)\s+(?=Typ úvazku|Plat\b|\d+ hodnocení|$)"),
+}
+
+
+def extract_fields(detail):
+    """Vytáhne z textu karty lokalitu, firmu a plat (co jde)."""
+    out = {}
+    for key, rx in LABEL_RE.items():
+        m = rx.search(detail + " ")
+        if m:
+            out[key] = clean(m.group(1))
+    m = SALARY_RE.search(re.sub(r"[\u200d\u200b]", "", detail))
+    if m:
+        out["salary"] = clean(m.group(0))
+    return out
+
+
+# ---------- filtr a skóre ----------
+def has_word(w, text):
+    """Krátké výrazy (do 3 znaků: 3d, seo, ui, sap…) jen jako celé slovo, delší jako podřetězec."""
+    w = w.strip()
+    if len(w) <= 3:
+        return re.search(r"(?<!\w)" + re.escape(w) + r"(?!\w)", text) is not None
+    return w in text
+
+
+def evaluate(item, prof):
+    """Vrátí skóre (0 = nezajímavé)."""
+    title, text = item["title"].lower(), (item["title"] + " " + item["detail"]).lower()
+    if any(has_word(w.lower(), text) for w in prof.get("exclude", [])):
+        return 0
+    score = 0
+    for w in prof["include"]:
+        w = w.lower()
+        if has_word(w, title):
+            score += 3
+        elif has_word(w, text):
+            score += 1
+    if score and is_remote(text):
+        score += 2
+    return score
+
+
+def main():
+    today = datetime.now().strftime("%Y-%m-%d")
+    store = json.loads(STORE.read_text(encoding="utf8")) if STORE.exists() else {}
+
+    for name, prof in CFG["profiles"].items():
+        print(f"== {name}")
+        items = []
+        for q in prof.get("job_queries", []):
+            items += list(jobs_cz(q)) + list(prace_cz(q))
+        for cat in prof.get("freelancer_categories", []):
+            items += list(freelancer_cz(cat))
+        for path in prof.get("freelancermap_de", []):
+            items += list(freelancermap_de(path))
+        for q in prof.get("freelancermap_queries", []):
+            items += list(freelancermap_de("?query=" + quote_plus(q)))
+        if prof.get("dasauge"):
+            items += list(dasauge_de())
+        for it in items:
+            sc = evaluate(it, prof)
+            if not sc:
+                continue
+            rec = store.get(it["url"])
+            if rec:  # už známe – jen obnovíme
+                rec.update(last_seen=today, score=max(rec["score"], sc), **extract_fields(it["detail"]))
+                if name not in rec["profiles"]:
+                    rec["profiles"].append(name)
+            else:
+                store[it["url"]] = dict(
+                    url=it["url"], title=it["title"], source=it["source"], detail=it["detail"],
+                    profiles=[name], score=sc, first_seen=today, last_seen=today,
+                    remote=is_remote(it["title"] + " " + it["detail"]),
+                    **extract_fields(it["detail"]))
+
+    limit = (datetime.now() - timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%d")
+    store = {u: r for u, r in store.items() if r["last_seen"] >= limit}
+    STORE.write_text(json.dumps(store, ensure_ascii=False, indent=1), encoding="utf8")
+
+    out = dict(updated=datetime.now().strftime("%Y-%m-%d %H:%M"),
+               profiles=list(CFG["profiles"]), items=list(store.values()))
+    (DOCS / "data.js").write_text("window.POPTAVHSKY = " + json.dumps(out, ensure_ascii=False) + ";",
+                                  encoding="utf8")
+    new = sum(1 for r in store.values() if r["first_seen"] == today)
+    print(f"Celkem {len(store)} položek, dnes nových: {new}.")
+
+
+if __name__ == "__main__":
+    main()

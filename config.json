@@ -1,0 +1,155 @@
+{
+  "profiles": {
+    "VHS (firma)": {
+      "job_queries": [
+        "produktové focení",
+        "videograf",
+        "grafik remote",
+        "správa sociálních sítí",
+        "branding",
+        "grafik",
+        "fotograf",
+        "video",
+        "marketing"
+      ],
+      "freelancer_categories": [
+        "graphic-design",
+        "video-production",
+        "photography",
+        "logo-design",
+        "social-media-marketing"
+      ],
+      "include": [
+        "foto",
+        "video",
+        "grafi",
+        "graphic",
+        "logo",
+        "brand",
+        "ilustr",
+        "animac",
+        "sociáln",
+        "social media",
+        "seo",
+        "3d",
+        "reklam",
+        "design"
+      ],
+      "exclude": [
+        "svářeč",
+        "řidič",
+        "skladník",
+        "servis",
+        "sociální služ",
+        "sociální pracovn",
+        "sociální pracovník"
+      ]
+    },
+    "Německo/Rakousko": {
+      "freelancermap_de": [
+        "grafikdesign-und-kreativdienste"
+      ],
+      "dasauge": true,
+      "include": [
+        "foto",
+        "video",
+        "grafik",
+        "logo",
+        "brand",
+        "marke",
+        "illustr",
+        "animation",
+        "motion",
+        "social media",
+        "werbe",
+        "corporate",
+        "grafik",
+        "designer",
+        "mediengest",
+        "kreativ",
+        "fotograf",
+        "videograf",
+        "visual"
+      ],
+      "exclude": [
+        "ingenieur",
+        "entwickler",
+        "pcb",
+        "elektr",
+        "sap",
+        "java",
+        "angular",
+        "engineer",
+        "sicherheit",
+        "production planner",
+        "manufacturing",
+        "automation",
+        "aws",
+        "ux beratung",
+        "voice",
+        "planner",
+        "consultant",
+        "sap",
+        "ux/",
+        "ux ",
+        "ui",
+        "festanstellung",
+        "nur für angestellte",
+        "vertrieb",
+        "affiliate",
+        "hämatologie",
+        "freelancer ausgeschlossen"
+      ],
+      "freelancermap_queries": [
+        "grafik",
+        "video",
+        "fotograf",
+        "motion design",
+        "social media",
+        "illustration"
+      ]
+    },
+    "OSVČ remote": {
+      "job_queries": [
+        "grafik home office",
+        "grafik na IČO",
+        "video editor remote",
+        "freelance grafik",
+        "motion designer remote",
+        "grafik",
+        "video editor",
+        "motion designer",
+        "ilustrátor"
+      ],
+      "freelancer_categories": [
+        "graphic-design",
+        "video-editing",
+        "illustration",
+        "motion-graphics"
+      ],
+      "include": [
+        "grafi",
+        "graphic",
+        "video",
+        "editor",
+        "ilustr",
+        "motion",
+        "design",
+        "remote",
+        "home office",
+        "z domova",
+        "ičo",
+        "freelanc"
+      ],
+      "exclude": [
+        "svářeč",
+        "řidič",
+        "skladník",
+        "servis",
+        "sociální služ",
+        "sociální pracovn",
+        "sociální pracovník"
+      ]
+    }
+  }
+}
