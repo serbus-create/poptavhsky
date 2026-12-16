@@ -19,6 +19,15 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: python poptavhsky.py
+      - name: E-mail s novými položkami
+        env:
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          SITE_URL: https://serbus-create.github.io/poptavhsky/
+        run: python notify.py
       - name: Uložit nová data
         run: |
           git config user.name "poptavhsky-bot"

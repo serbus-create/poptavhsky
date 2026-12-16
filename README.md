@@ -21,6 +21,13 @@ Pak otevři `docs/index.html` v prohlížeči (dvojklik).
 
 Stránka pak bude na `https://<tvoje-jmeno>.github.io/<repozitar>/` a data se obnoví každé ráno.
 
+## E-mailové upozornění (volitelné)
+Po každém běhu přijde e-mail s novými položkami. V repozitáři: Settings → Secrets and
+variables → Actions → *New repository secret*, vytvoř:
+`SMTP_HOST`, `SMTP_PORT` (465), `SMTP_USER`, `SMTP_PASS`, `MAIL_TO`.
+U Gmailu: `smtp.gmail.com`, port 465, heslo = „heslo aplikace“ (Účet Google → Zabezpečení →
+Ověření ve 2 krocích → Hesla aplikací). Bez secrets se e-mail prostě neposílá.
+
 ## Ladění hledání
 Vše je v `config.json`:
 - `job_queries` – co se hledá na Jobs.cz / Prace.cz
