@@ -151,6 +151,8 @@
       if (ageDays(i.first_seen) <= 1) meta.appendChild(el("span", "chip new", "NOVÉ"));
       meta.appendChild(el("span", "chip" + (DE[i.source] ? " de" : ""), i.source));
       if (i.remote) meta.appendChild(el("span", "chip remote", "remote / IČO"));
+      if (i.country) meta.appendChild(el("span", "chip de", i.country));
+      if (i.budget) meta.appendChild(el("span", "", "rozpočet " + i.budget));
       meta.appendChild(el("span", "", "nalezeno " + fmt(i.first_seen)));
       meta.appendChild(el("span", "", "shoda " + i.score));
       left.appendChild(meta);

@@ -21,6 +21,7 @@ DOCS = HERE / "docs"
 DOCS.mkdir(exist_ok=True)
 CFG = json.loads((HERE / "config.json").read_text(encoding="utf8"))
 STORE = DOCS / "items.json"
+REJ = DOCS / "rejected.json"
 KEEP_DAYS = 30  # jak dlouho držet položku, která zmizela z webu
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) Chrome/124 Safari/537.36",
       "Accept-Language": "cs,de;q=0.8,en;q=0.7"}
@@ -87,6 +88,46 @@ def freelancer_cz(cat):
         seen.add(href)
         box = a.find_parent("div", class_=re.compile("JobSearchCard|card", re.I)) or a.parent
         yield dict(source="Freelancer.cz", title=t, url=href, detail=snippet(t, box.get_text(" ")))
+
+
+def fl_info(url):
+    """Z detailu zakázky na Freelancer.cz vytáhne zemi klienta, rozpočet a počet nabídek.
+    Vrací dict, nebo None když se to nepodaří (pak položku raději nevyřazujeme)."""
+    try:
+        r = requests.get(url, headers=UA, timeout=25)
+        r.raise_for_status()
+        time.sleep(1.0)
+        h = r.text
+        i = h.find('"budget":{"min"')
+        if i < 0:
+            return None
+        seg = h[i:i + 1500]
+        pre = h[max(0, i - 3000):i]
+        bmin, bmax = (float(x) for x in re.search(r'"budget":\{"min":([\d.]+),"max":([\d.]+)', seg).groups())
+        code = re.search(r'"currencyDetails":\{[^}]*?"code":"(\w+)"', seg)
+        rate = re.search(r'"currencyDetails":\{[^}]*?"exchangeRate":([\d.]+)', seg)
+        cc = re.search(r'"client":\{.*?"country":"([^"]*)","countryCode":"(\w+)"', seg, re.S)
+        bids = re.search(r'"bidCount":(\d+)', pre[-400:])
+        hourly = bool(re.search(r'"type":"hourly"', pre[-3000:]))
+        rate = float(rate.group(1)) if rate else 1.0
+        return dict(country=cc.group(1) if cc else "", cc=cc.group(2).upper() if cc else "",
+                    cur=code.group(1) if code else "", bmin=bmin, bmax=bmax,
+                    usd_max=bmax * rate, bids=int(bids.group(1)) if bids else 0, hourly=hourly)
+    except Exception as e:
+        print(f"  ! detail {url}: {e}", file=sys.stderr)
+        return None
+
+
+def fl_ok(info, flt):
+    """True = zakázka projde sítem (země, rozpočet, počet nabídek)."""
+    allow = set(flt.get("countries_allow", []))
+    if allow and info["cc"] and info["cc"] not in allow:
+        return False
+    if not info["hourly"] and info["usd_max"] < flt.get("min_budget_usd", 0):
+        return False
+    if info["bids"] > flt.get("max_bids", 10**9):
+        return False
+    return True
 
 
 def freelancermap_de(path):
@@ -166,9 +207,21 @@ def evaluate(item, prof):
     return score
 
 
+def fmt_budget(i):
+    if not i:
+        return ""
+    unit = " / h" if i["hourly"] else ""
+    return f"{i['bmin']:g}–{i['bmax']:g} {i['cur']}{unit} (~${i['usd_max']:.0f})"
+
+
 def main():
     today = datetime.now().strftime("%Y-%m-%d")
     store = json.loads(STORE.read_text(encoding="utf8")) if STORE.exists() else {}
+    rejected = json.loads(REJ.read_text(encoding="utf8")) if REJ.exists() else {}
+    flt = CFG.get("freelancer_filter", {})
+    fetched = 0
+    if flt:  # starší záznamy z Freelancer.cz, které neprošly kontrolou detailu, zahodíme
+        store = {u: r for u, r in store.items() if r["source"] != "Freelancer.cz" or r.get("checked")}
 
     for name, prof in CFG["profiles"].items():
         print(f"== {name}")
@@ -188,8 +241,21 @@ def main():
             if not sc:
                 continue
             rec = store.get(it["url"])
+            info = None
+            if it["source"] == "Freelancer.cz" and flt and (not rec or not rec.get("checked")):
+                if it["url"] in rejected:
+                    continue
+                if fetched < flt.get("max_detail_fetches", 120):
+                    fetched += 1
+                    info = fl_info(it["url"])
+                    if info and not fl_ok(info, flt):
+                        rejected[it["url"]] = today
+                        store.pop(it["url"], None)
+                        continue
             if rec:  # už známe – jen obnovíme
                 rec.update(last_seen=today, score=max(rec["score"], sc), **extract_fields(it["detail"]))
+                if info:
+                    rec.update(country=info["country"], budget=fmt_budget(info), checked=True)
                 if name not in rec["profiles"]:
                     rec["profiles"].append(name)
             else:
@@ -197,10 +263,13 @@ def main():
                     url=it["url"], title=it["title"], source=it["source"], detail=it["detail"],
                     profiles=[name], score=sc, first_seen=today, last_seen=today,
                     remote=is_remote(it["title"] + " " + it["detail"]),
-                    **extract_fields(it["detail"]))
+                    country=info["country"] if info else "", budget=fmt_budget(info) if info else "",
+                    checked=bool(info), **extract_fields(it["detail"]))
 
     limit = (datetime.now() - timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%d")
     store = {u: r for u, r in store.items() if r["last_seen"] >= limit}
+    rlimit = (datetime.now() - timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%d")
+    REJ.write_text(json.dumps({u: d for u, d in rejected.items() if d >= rlimit}), encoding="utf8")
     STORE.write_text(json.dumps(store, ensure_ascii=False, indent=1), encoding="utf8")
 
     out = dict(updated=datetime.now().strftime("%Y-%m-%d %H:%M"),
