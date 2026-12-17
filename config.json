@@ -1,6 +1,10 @@
 {
   "profiles": {
     "VHS (firma)": {
+      "webtrh_cz": [
+        "poptavky-designu-fotografovani-a-videa",
+        "poptavky-obchodu-a-marketingu"
+      ],
       "job_queries": [
         "produktové focení",
         "videograf",
@@ -110,6 +114,10 @@
       ]
     },
     "OSVČ remote": {
+      "webtrh_cz": [
+        "poptavky-designu-fotografovani-a-videa",
+        "poptavky-obchodu-a-marketingu"
+      ],
       "job_queries": [
         "grafik home office",
         "grafik na IČO",

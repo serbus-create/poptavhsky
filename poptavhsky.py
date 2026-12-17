@@ -146,6 +146,20 @@ def freelancermap_de(path):
                    url="https://www.freelancermap.de" + h, detail=snippet(t, box.get_text(" ")))
 
 
+def webtrh_cz(path):
+    # path: kategorie poptávek na Webtrh.cz, např. "poptavky-designu-fotografovani-a-videa"
+    s = get(f"https://www.webtrh.cz/poptavky/{path}/")
+    seen = set()
+    for a in (s.select("a[href*='/poptavka/']") if s else []):
+        href = a["href"].split("?")[0]
+        t = clean(a.get_text())
+        if href in seen or len(t) < 6:
+            continue
+        seen.add(href)
+        title = clean(re.split(r"\s+(?:Redakční poptávka|Rozpočet:|Kategorie:)", t)[0])
+        yield dict(source="Webtrh.cz", title=title, url=href, detail=snippet(title, t))
+
+
 def dasauge_de():
     s = get("https://dasauge.de/jobs")
     seen = set()
@@ -234,6 +248,8 @@ def main():
             items += list(freelancermap_de(path))
         for q in prof.get("freelancermap_queries", []):
             items += list(freelancermap_de("?query=" + quote_plus(q)))
+        for path in prof.get("webtrh_cz", []):
+            items += list(webtrh_cz(path))
         if prof.get("dasauge"):
             items += list(dasauge_de())
         for it in items:
