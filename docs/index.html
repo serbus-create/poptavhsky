@@ -55,7 +55,7 @@
 <header>
   <div class="top"><div class="logo">poptavhsky.</div><div class="updated" id="updated"></div></div>
   <h1>Správná poptávka najde vhs.</h1>
-  <p class="sub">Každý den projdeme Jobs.cz, Prace.cz, Freelancer.cz, Webtrh.cz, Shoptet.cz a německé kreativní portály a necháme jen to, co sedí na foto, video, grafiku a marketing.</p>
+  <p class="sub">Každý den projdeme Jobs.cz, Prace.cz, Freelancer.cz, Webtrh.cz, Shoptet.cz, Profesia.sk a německé kreativní portály a necháme jen to, co sedí na foto, video, grafiku a marketing.</p>
   <div class="stats" id="stats"></div>
 </header>
 
@@ -65,6 +65,11 @@
   </div>
   <div class="bar">
     <input type="search" id="q" placeholder="Hledat (např. e-shop, logo, video…)">
+    <select id="region">
+      <option value="">CZ + SK + zahraničí</option>
+      <option value="czsk">Jen CZ + SK</option>
+      <option value="world">Jen zahraničí</option>
+    </select>
     <select id="src"><option value="">Všechny zdroje</option></select>
     <select id="sort">
       <option value="new">Nejnovější</option>
@@ -92,6 +97,14 @@
 
   var profile = "";
   var DE = {"dasauge.de":1,"freelancermap.de":1};
+  // CZ/SK zdroje; Freelancer.cz je globální, rozhoduje země zadavatele
+  var CZSK = {"Jobs.cz":1,"Prace.cz":1,"Webtrh.cz":1,"Shoptet.cz":1,"Profesia.sk":1};
+  var CZSK_COUNTRY = {"Czech Republic":1,"Czechia":1,"Česko":1,"Česká republika":1,"Slovakia":1,"Slovensko":1};
+  function region(i){
+    if (CZSK[i.source]) return "czsk";
+    if (i.source === "Freelancer.cz" && CZSK_COUNTRY[i.country]) return "czsk";
+    return "world";
+  }
   var today = new Date(); today.setHours(0,0,0,0);
   function ageDays(s){ return Math.round((today - new Date(s + "T00:00:00")) / 864e5); }
   function fmt(s){ var d = new Date(s + "T00:00:00"); return d.getDate() + ". " + (d.getMonth()+1) + "."; }
@@ -121,11 +134,12 @@
   }
 
   function render(){
-    var q = $("q").value.toLowerCase().trim(), src = $("src").value;
+    var q = $("q").value.toLowerCase().trim(), src = $("src").value, reg = $("region").value;
     var oN = $("onlyNew").checked, oR = $("onlyRemote").checked, hD = $("hideDone").checked;
     var rows = D.items.filter(function(i){
       if (profile && i.profiles.indexOf(profile) < 0) return false;
       if (src && i.source !== src) return false;
+      if (reg && region(i) !== reg) return false;
       if (oN && ageDays(i.first_seen) > 1) return false;
       if (oR && !i.remote) return false;
       var st = state[i.url];
@@ -172,7 +186,7 @@
     stats();
   }
 
-  ["q","src","sort","onlyNew","onlyRemote","hideDone"].forEach(function(id){ $(id).addEventListener("input", render); $(id).addEventListener("change", render); });
+  ["q","region","src","sort","onlyNew","onlyRemote","hideDone"].forEach(function(id){ $(id).addEventListener("input", render); $(id).addEventListener("change", render); });
 
   $("csv").onclick = function(){
     var esc = function(s){ return '"' + String(s == null ? "" : s).replace(/"/g, '""') + '"'; };

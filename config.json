@@ -2,6 +2,7 @@
   "profiles": {
     "VHS (firma)": {
       "shoptet_cz": true,
+      "profesia_sk": true,
       "webtrh_cz": [
         "poptavky-designu-fotografovani-a-videa",
         "poptavky-obchodu-a-marketingu"
@@ -116,6 +117,7 @@
     },
     "OSVČ remote": {
       "shoptet_cz": true,
+      "profesia_sk": true,
       "webtrh_cz": [
         "poptavky-designu-fotografovani-a-videa",
         "poptavky-obchodu-a-marketingu"

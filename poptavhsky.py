@@ -25,7 +25,7 @@ REJ = DOCS / "rejected.json"
 KEEP_DAYS = 30  # jak dlouho držet položku, která zmizela z webu
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) Chrome/124 Safari/537.36",
       "Accept-Language": "cs,de;q=0.8,en;q=0.7"}
-REMOTE_RE = re.compile(r"z domova|home ?office|remote|na ičo|\bičo\b|freelanc|externí", re.I)
+REMOTE_RE = re.compile(r"z domova|z domu|na živnosť|home ?office|remote|na ičo|\bičo\b|freelanc|externí", re.I)
 PARTIAL_RE = re.compile(r"teil-?home ?office|hybrid|částečně z domova|občas z domova", re.I)
 
 
@@ -182,6 +182,21 @@ def shoptet_cz():
             break
 
 
+def profesia_sk(q):
+    s = get(f"https://www.profesia.sk/praca/?search_anywhere={quote_plus(q)}")
+    for r in (s.select("li.list-row") if s else []):
+        a = r.select_one("h2 a")
+        if not a:
+            continue
+        t = clean(a.get_text())
+        emp = r.select_one(".employer")
+        loc = r.select_one(".job-location")
+        sal = r.select_one(".label-group")
+        detail = clean(" ".join(clean(x.get_text()) + "." for x in (emp, loc, sal) if x))
+        yield dict(source="Profesia.sk", title=t,
+                   url="https://www.profesia.sk" + a["href"].split("?")[0], detail=detail[:260])
+
+
 def dasauge_de():
     s = get("https://dasauge.de/jobs")
     seen = set()
@@ -264,6 +279,9 @@ def main():
         items = []
         for q in prof.get("job_queries", []):
             items += list(jobs_cz(q)) + list(prace_cz(q))
+        if prof.get("profesia_sk"):
+            for q in prof.get("job_queries", []):
+                items += list(profesia_sk(q))
         for cat in prof.get("freelancer_categories", []):
             items += list(freelancer_cz(cat))
         for path in prof.get("freelancermap_de", []):

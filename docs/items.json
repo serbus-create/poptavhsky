@@ -2053,22 +2053,6 @@
   "budget": "",
   "checked": false
  },
- "https://www.freelancer.cz/projects/video-production/true-crime-documentary-videos-production": {
-  "url": "https://www.freelancer.cz/projects/video-production/true-crime-documentary-videos-production",
-  "title": "True Crime Documentary Videos Production",
-  "source": "Freelancer.cz",
-  "detail": "6 dní left Ověřený",
-  "profiles": [
-   "VHS (firma)"
-  ],
-  "score": 3,
-  "first_seen": "2026-12-17",
-  "last_seen": "2026-12-17",
-  "remote": false,
-  "country": "",
-  "budget": "",
-  "checked": false
- },
  "https://partneri.shoptet.cz/poptavka/navrh-a-nastaveni-noveho-webu-na-shoptetu-offroad-plzen-cz/": {
   "url": "https://partneri.shoptet.cz/poptavka/navrh-a-nastaveni-noveho-webu-na-shoptetu-offroad-plzen-cz/",
   "title": "Návrh a nastavení nového webu na Shoptetu (offroad-plzen.cz)",
@@ -2150,5 +2134,546 @@
   "country": "",
   "budget": "",
   "checked": false
+ },
+ "https://www.profesia.sk/praca/nobilis-media/O5392308": {
+  "url": "https://www.profesia.sk/praca/nobilis-media/O5392308",
+  "title": "Video Editor – historické dokumenty (aj bez praxe)",
+  "source": "Profesia.sk",
+  "detail": "Nobilis Media s. r. o.. Práca z domu. 1 500 - 1 700 EUR/mesiac Можливість для людей з України.",
+  "profiles": [
+   "VHS (firma)",
+   "OSVČ remote"
+  ],
+  "score": 8,
+  "first_seen": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "remote": true,
+  "country": "",
+  "budget": "",
+  "checked": false,
+  "salary": "1 500 - 1 700 EUR"
+ },
+ "https://www.profesia.sk/praca/televizia-ta3-c-e-n/O5396872": {
+  "url": "https://www.profesia.sk/praca/televizia-ta3-c-e-n/O5396872",
+  "title": "Social Media Specialist pre ta3 obchodné oddelenie",
+  "source": "Profesia.sk",
+  "detail": "Televízia ta3, C.E.N. s.r.o.. Kalinčiakova 33, Bratislava. 1 800 EUR/mesiac.",
+  "profiles": [
+   "VHS (firma)"
+  ],
+  "score": 3,
+  "first_seen": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "remote": false,
+  "country": "",
+  "budget": "",
+  "checked": false,
+  "salary": "1 800 EUR"
+ },
+ "https://www.profesia.sk/praca/wilsondo/O5402389": {
+  "url": "https://www.profesia.sk/praca/wilsondo/O5402389",
+  "title": "Grafik / grafička pre Wilsondo",
+  "source": "Profesia.sk",
+  "detail": "Wilsondo s. r. o.. Čimhová. 1 250 EUR/mesiac.",
+  "profiles": [
+   "VHS (firma)",
+   "OSVČ remote"
+  ],
+  "score": 3,
+  "first_seen": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "remote": false,
+  "country": "",
+  "budget": "",
+  "checked": false,
+  "salary": "1 250 EUR"
+ },
+ "https://www.profesia.sk/praca/giovani-essenze/O5379933": {
+  "url": "https://www.profesia.sk/praca/giovani-essenze/O5379933",
+  "title": "Grafik / grafický dizajnér",
+  "source": "Profesia.sk",
+  "detail": "Giovani Essenze, s. r. o.. Košice. 1 300 EUR/mesiac.",
+  "profiles": [
+   "VHS (firma)",
+   "OSVČ remote"
+  ],
+  "score": 3,
+  "first_seen": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "remote": false,
+  "country": "",
+  "budget": "",
+  "checked": false,
+  "salary": "1 300 EUR"
+ },
+ "https://www.profesia.sk/praca/faxcopy/O5401022": {
+  "url": "https://www.profesia.sk/praca/faxcopy/O5401022",
+  "title": "Brigádnik / Brigádnička - grafik / grafička",
+  "source": "Profesia.sk",
+  "detail": "FaxCopy a.s.. Košice. 6,04 EUR/hod..",
+  "profiles": [
+   "VHS (firma)",
+   "OSVČ remote"
+  ],
+  "score": 3,
+  "first_seen": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "remote": false,
+  "country": "",
+  "budget": "",
+  "checked": false,
+  "salary": "04 EUR/h"
+ },
+ "https://www.profesia.sk/praca/faxcopy/O5398577": {
+  "url": "https://www.profesia.sk/praca/faxcopy/O5398577",
+  "title": "Grafik/Grafička s DTP zručnosťami",
+  "source": "Profesia.sk",
+  "detail": "FaxCopy a.s.. City Aréna, Kollárova, Trnava. 1 300 - 1 500 EUR/mesiac.",
+  "profiles": [
+   "VHS (firma)",
+   "OSVČ remote"
+  ],
+  "score": 3,
+  "first_seen": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "remote": false,
+  "country": "",
+  "budget": "",
+  "checked": false,
+  "salary": "1 300 - 1 500 EUR"
+ },
+ "https://www.profesia.sk/praca/mozolani-trainings/O5394305": {
+  "url": "https://www.profesia.sk/praca/mozolani-trainings/O5394305",
+  "title": "Grafik/čka / content creator - social media",
+  "source": "Profesia.sk",
+  "detail": "MOZOLANI TRAININGS , s. r. o.. ZOC MAX Žilina, Prielohy 979/10, Žilina. 1 480 EUR/mesiac.",
+  "profiles": [
+   "VHS (firma)",
+   "OSVČ remote"
+  ],
+  "score": 6,
+  "first_seen": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "remote": false,
+  "country": "",
+  "budget": "",
+  "checked": false,
+  "salary": "1 480 EUR"
+ },
+ "https://www.profesia.sk/praca/faxcopy/O5401935": {
+  "url": "https://www.profesia.sk/praca/faxcopy/O5401935",
+  "title": "Grafik s DTP zručnosťami (ž/m)",
+  "source": "Profesia.sk",
+  "detail": "FaxCopy a.s.. AVION Shopping Park, Ivanská cesta, Bratislava. Od 1 300 EUR/mesiac.",
+  "profiles": [
+   "VHS (firma)",
+   "OSVČ remote"
+  ],
+  "score": 3,
+  "first_seen": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "remote": false,
+  "country": "",
+  "budget": "",
+  "checked": false,
+  "salary": "1 300 EUR"
+ },
+ "https://www.profesia.sk/praca/faxcopy/O5403400": {
+  "url": "https://www.profesia.sk/praca/faxcopy/O5403400",
+  "title": "Grafik s DTP zručnosťami (ž/m)",
+  "source": "Profesia.sk",
+  "detail": "FaxCopy a.s.. Žiar nad Hronom. 1 100 - 1 300 EUR/mesiac.",
+  "profiles": [
+   "VHS (firma)",
+   "OSVČ remote"
+  ],
+  "score": 3,
+  "first_seen": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "remote": false,
+  "country": "",
+  "budget": "",
+  "checked": false,
+  "salary": "1 100 - 1 300 EUR"
+ },
+ "https://www.profesia.sk/praca/fibra-print/O5403097": {
+  "url": "https://www.profesia.sk/praca/fibra-print/O5403097",
+  "title": "Grafik/čka - dtp pracovník príprava dát do tlače operátor hárkovej tlače.",
+  "source": "Profesia.sk",
+  "detail": "Fibra print, s.r.o.. Vajnorská 89, Bratislava. 1 300 - 1 600 EUR/mesiac.",
+  "profiles": [
+   "VHS (firma)",
+   "OSVČ remote"
+  ],
+  "score": 3,
+  "first_seen": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "remote": false,
+  "country": "",
+  "budget": "",
+  "checked": false,
+  "salary": "1 300 - 1 600 EUR"
+ },
+ "https://www.profesia.sk/praca/victory-sport/O5398281": {
+  "url": "https://www.profesia.sk/praca/victory-sport/O5398281",
+  "title": "Gravírovač - grafik pre laser, gravirovanie a UV potlač - znalosť programu Corel DRAW nevyhnutná.",
+  "source": "Profesia.sk",
+  "detail": "Victory sport, spol. s r.o.. Junácka 6, Bratislava. 1 500 EUR/mesiac.",
+  "profiles": [
+   "VHS (firma)",
+   "OSVČ remote"
+  ],
+  "score": 3,
+  "first_seen": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "remote": false,
+  "country": "",
+  "budget": "",
+  "checked": false,
+  "salary": "1 500 EUR"
+ },
+ "https://www.profesia.sk/praca/gymbeam/O5399879": {
+  "url": "https://www.profesia.sk/praca/gymbeam/O5399879",
+  "title": "Junior Graphic Designer",
+  "source": "Profesia.sk",
+  "detail": "GymBeam s.r.o.. Košice. 1 600 - 1 850 EUR/mesiac.",
+  "profiles": [
+   "VHS (firma)",
+   "OSVČ remote"
+  ],
+  "score": 6,
+  "first_seen": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "remote": false,
+  "country": "",
+  "budget": "",
+  "checked": false,
+  "salary": "1 600 - 1 850 EUR"
+ },
+ "https://www.profesia.sk/praca/gymbeam/O5400685": {
+  "url": "https://www.profesia.sk/praca/gymbeam/O5400685",
+  "title": "Senior Graphic Designer",
+  "source": "Profesia.sk",
+  "detail": "GymBeam s.r.o.. Košice. 1 850 - 2 100 EUR/mesiac.",
+  "profiles": [
+   "VHS (firma)",
+   "OSVČ remote"
+  ],
+  "score": 6,
+  "first_seen": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "remote": false,
+  "country": "",
+  "budget": "",
+  "checked": false,
+  "salary": "1 850 - 2 100 EUR"
+ },
+ "https://www.profesia.sk/praca/media-creative-production/O5396219": {
+  "url": "https://www.profesia.sk/praca/media-creative-production/O5396219",
+  "title": "Pracovník/Pracovníčka výroby reklamy / inštalácií (živnosť)",
+  "source": "Profesia.sk",
+  "detail": "Media Creative Production, spol. s r.o.. Na Karlove 1a, Banská Bystrica. 1 300 - 2 200 EUR/mesiac.",
+  "profiles": [
+   "VHS (firma)"
+  ],
+  "score": 3,
+  "first_seen": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "remote": false,
+  "country": "",
+  "budget": "",
+  "checked": false,
+  "salary": "1 300 - 2 200 EUR"
+ },
+ "https://www.profesia.sk/praca/corwin-sk/O5402440": {
+  "url": "https://www.profesia.sk/praca/corwin-sk/O5402440",
+  "title": "Brand Manager",
+  "source": "Profesia.sk",
+  "detail": "CORWIN SK a.s.. Námestie Mateja Korvína, Bratislava, Slovensko (Pozícia umožňuje občasnú prácu z domu). Od 2 200 EUR/mesiac.",
+  "profiles": [
+   "VHS (firma)"
+  ],
+  "score": 5,
+  "first_seen": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "remote": true,
+  "country": "",
+  "budget": "",
+  "checked": false,
+  "salary": "2 200 EUR"
+ },
+ "https://www.profesia.sk/praca/giovani-essenze/O5399061": {
+  "url": "https://www.profesia.sk/praca/giovani-essenze/O5399061",
+  "title": "Video Creator / Tvorca video obsahu pre sociálne siete",
+  "source": "Profesia.sk",
+  "detail": "Giovani Essenze, s. r. o.. Košice. 1 300 - 1 350 EUR/mesiac.",
+  "profiles": [
+   "VHS (firma)",
+   "OSVČ remote"
+  ],
+  "score": 6,
+  "first_seen": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "remote": false,
+  "country": "",
+  "budget": "",
+  "checked": false,
+  "salary": "1 300 - 1 350 EUR"
+ },
+ "https://www.profesia.sk/praca/news-and-media-holding/O5397767": {
+  "url": "https://www.profesia.sk/praca/news-and-media-holding/O5397767",
+  "title": "Video Sales Manager pre novú TV platformu FLOMI",
+  "source": "Profesia.sk",
+  "detail": "News and Media Holding a.s.. ROSUM, Bajkalská, Ružinov. 2 500 EUR/mesiac.",
+  "profiles": [
+   "VHS (firma)"
+  ],
+  "score": 3,
+  "first_seen": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "remote": false,
+  "country": "",
+  "budget": "",
+  "checked": false,
+  "salary": "2 500 EUR"
+ },
+ "https://www.profesia.sk/praca/greenpeace-slovensko/O5396980": {
+  "url": "https://www.profesia.sk/praca/greenpeace-slovensko/O5396980",
+  "title": "Junior Social Media Content Creator a Junior Social Media Video Creator",
+  "source": "Profesia.sk",
+  "detail": "Greenpeace Slovensko. Práca z domu. Od 300 EUR/mesiac.",
+  "profiles": [
+   "VHS (firma)"
+  ],
+  "score": 8,
+  "first_seen": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "remote": true,
+  "country": "",
+  "budget": "",
+  "checked": false,
+  "salary": "300 EUR"
+ },
+ "https://www.profesia.sk/praca/gymbeam/O5400025": {
+  "url": "https://www.profesia.sk/praca/gymbeam/O5400025",
+  "title": "Videographer Intern",
+  "source": "Profesia.sk",
+  "detail": "GymBeam s.r.o.. Košice. 9 - 11 EUR/hod..",
+  "profiles": [
+   "VHS (firma)",
+   "OSVČ remote"
+  ],
+  "score": 3,
+  "first_seen": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "remote": false,
+  "country": "",
+  "budget": "",
+  "checked": false,
+  "salary": "9 - 11 EUR/h"
+ },
+ "https://www.profesia.sk/praca/mediambulancia/O5400075": {
+  "url": "https://www.profesia.sk/praca/mediambulancia/O5400075",
+  "title": "Social media manager pre estetickú kliniku (SMM)",
+  "source": "Profesia.sk",
+  "detail": "MEDIAMBULANCIA s. r. o.. Námestie hraničiarov 4, Petržalka, Slovensko, Bratislava (Pozícia umožňuje občasnú prácu z domu). Od 2 000 EUR/mesiac.",
+  "profiles": [
+   "VHS (firma)"
+  ],
+  "score": 5,
+  "first_seen": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "remote": true,
+  "country": "",
+  "budget": "",
+  "checked": false,
+  "salary": "2 000 EUR"
+ },
+ "https://www.profesia.sk/praca/our-media-sr/O5397178": {
+  "url": "https://www.profesia.sk/praca/our-media-sr/O5397178",
+  "title": "Social Media Specialist",
+  "source": "Profesia.sk",
+  "detail": "OUR MEDIA SR a. s.. Kalinčiakova 3, Bratislava, Slovensko (Pozícia umožňuje občasnú prácu z domu). Od 1 800 EUR/mesiac.",
+  "profiles": [
+   "VHS (firma)"
+  ],
+  "score": 5,
+  "first_seen": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "remote": true,
+  "country": "",
+  "budget": "",
+  "checked": false,
+  "salary": "1 800 EUR"
+ },
+ "https://www.profesia.sk/praca/mesto-brezno/O5398797": {
+  "url": "https://www.profesia.sk/praca/mesto-brezno/O5398797",
+  "title": "Špecialista/ka komunikácie, PR a sociálnych sietí",
+  "source": "Profesia.sk",
+  "detail": "Mesto Brezno. Námestie generála Štefánika, Brezno. 1 600 EUR/mesiac.",
+  "profiles": [
+   "VHS (firma)"
+  ],
+  "score": 3,
+  "first_seen": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "remote": false,
+  "country": "",
+  "budget": "",
+  "checked": false,
+  "salary": "1 600 EUR"
+ },
+ "https://www.profesia.sk/praca/covestro-slovakia-services/O5391523": {
+  "url": "https://www.profesia.sk/praca/covestro-slovakia-services/O5391523",
+  "title": "Social Media Specialist & Design Expert",
+  "source": "Profesia.sk",
+  "detail": "Covestro (Slovakia) Services s. r. o.. ROSUM, Bajkalská, Ružinov, Slovakia, Bratislava (Job with occasional home office). Ponuka onedlho končí! Od 1 700 EUR/mesiac.",
+  "profiles": [
+   "VHS (firma)"
+  ],
+  "score": 8,
+  "first_seen": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "remote": true,
+  "country": "",
+  "budget": "",
+  "checked": false,
+  "salary": "1 700 EUR"
+ },
+ "https://www.profesia.sk/praca/standart-bppo/O5392843": {
+  "url": "https://www.profesia.sk/praca/standart-bppo/O5392843",
+  "title": "Marketingový špecialista/špecialistka – Social Media, Content & Event Marketing",
+  "source": "Profesia.sk",
+  "detail": "Štandart BPPO s.r.o. Námestie slobody 3, 050 01 Revúca. Od 1 300 EUR/mesiac Reagujte bez životopisu.",
+  "profiles": [
+   "VHS (firma)"
+  ],
+  "score": 3,
+  "first_seen": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "remote": false,
+  "country": "",
+  "budget": "",
+  "checked": false,
+  "salary": "1 300 EUR"
+ },
+ "https://www.profesia.sk/praca/baarco-tish/O5391748": {
+  "url": "https://www.profesia.sk/praca/baarco-tish/O5391748",
+  "title": "Marketing & Brand Specialist",
+  "source": "Profesia.sk",
+  "detail": "Baarco & Tish s.r.o.. Bratislava, Slovakia (Job with occasional home office). Ponuka onedlho končí! Od 2 700 EUR/mesiac.",
+  "profiles": [
+   "VHS (firma)"
+  ],
+  "score": 5,
+  "first_seen": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "remote": true,
+  "country": "",
+  "budget": "",
+  "checked": false,
+  "salary": "2 700 EUR"
+ },
+ "https://www.profesia.sk/praca/ko-brands-trading/O5403011": {
+  "url": "https://www.profesia.sk/praca/ko-brands-trading/O5403011",
+  "title": "Creator & Content Marketing Manager | hello coco",
+  "source": "Profesia.sk",
+  "detail": "KO Brands Trading s.r.o.. Elektrárenská 6, Bratislava, Slovensko (Pozícia umožňuje občasnú prácu z domu). Od 1 400 EUR/mesiac.",
+  "profiles": [
+   "VHS (firma)"
+  ],
+  "score": 3,
+  "first_seen": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "remote": true,
+  "country": "",
+  "budget": "",
+  "checked": false,
+  "salary": "1 400 EUR"
+ },
+ "https://www.profesia.sk/praca/benu-phoenix/O5401422": {
+  "url": "https://www.profesia.sk/praca/benu-phoenix/O5401422",
+  "title": "BENU brand marketing teamleader",
+  "source": "Profesia.sk",
+  "detail": "BENU / PHOENIX. Pribylinská 2A, Bratislava, Slovensko (Pozícia umožňuje občasnú prácu z domu). 1 900 EUR/mesiac.",
+  "profiles": [
+   "VHS (firma)"
+  ],
+  "score": 5,
+  "first_seen": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "remote": true,
+  "country": "",
+  "budget": "",
+  "checked": false,
+  "salary": "1 900 EUR"
+ },
+ "https://www.profesia.sk/praca/odimon/O5399242": {
+  "url": "https://www.profesia.sk/praca/odimon/O5399242",
+  "title": "AI Marketing Specialist – PPC & sociálne siete (ODIMON)",
+  "source": "Profesia.sk",
+  "detail": "ODIMON s. r. o.. Kvášovec, Dubnica nad Váhom, Slovensko (Pozícia umožňuje občasnú prácu z domu). 2 000 - 2 500 EUR/mesiac.",
+  "profiles": [
+   "VHS (firma)"
+  ],
+  "score": 5,
+  "first_seen": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "remote": true,
+  "country": "",
+  "budget": "",
+  "checked": false,
+  "salary": "2 000 - 2 500 EUR"
+ },
+ "https://www.profesia.sk/praca/gymbeam/O5351243": {
+  "url": "https://www.profesia.sk/praca/gymbeam/O5351243",
+  "title": "Senior Videographer",
+  "source": "Profesia.sk",
+  "detail": "GymBeam s.r.o.. Košice. 2 500 - 2 700 EUR/mesiac.",
+  "profiles": [
+   "OSVČ remote"
+  ],
+  "score": 3,
+  "first_seen": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "remote": false,
+  "country": "",
+  "budget": "",
+  "checked": false,
+  "salary": "2 500 - 2 700 EUR"
+ },
+ "https://www.profesia.sk/praca/on-semiconductor-slovakia/O5389099": {
+  "url": "https://www.profesia.sk/praca/on-semiconductor-slovakia/O5389099",
+  "title": "Visual Designer",
+  "source": "Profesia.sk",
+  "detail": "ON Semiconductor Slovakia, a.s.. Bratislava, Slovensko (Pozícia umožňuje občasnú prácu z domu). 1 900 EUR/mesiac Reagujte bez životopisu.",
+  "profiles": [
+   "OSVČ remote"
+  ],
+  "score": 5,
+  "first_seen": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "remote": true,
+  "country": "",
+  "budget": "",
+  "checked": false,
+  "salary": "1 900 EUR"
+ },
+ "https://www.profesia.sk/praca/muziker/O5392844": {
+  "url": "https://www.profesia.sk/praca/muziker/O5392844",
+  "title": "Senior Graphic Designer",
+  "source": "Profesia.sk",
+  "detail": "MUZIKER a.s.. Drieňová, Bratislava, Slovensko (Pozícia umožňuje občasnú prácu z domu). 2 000 EUR/mesiac.",
+  "profiles": [
+   "OSVČ remote"
+  ],
+  "score": 8,
+  "first_seen": "2026-12-17",
+  "last_seen": "2026-12-17",
+  "remote": true,
+  "country": "",
+  "budget": "",
+  "checked": false,
+  "salary": "2 000 EUR"
  }
 }

@@ -1,7 +1,7 @@
 # poptavhsky.
 
 Hlídač poptávek a nabídek pro **vhs.** (firma) a **OSVČ remote**. Každý den projde
-Jobs.cz, Prace.cz, Freelancer.cz, Webtrh.cz, Shoptet.cz, freelancermap.de a dasauge.de, vyfiltruje to, co sedí
+Jobs.cz, Prace.cz, Freelancer.cz, Webtrh.cz, Shoptet.cz, Profesia.sk, freelancermap.de a dasauge.de, vyfiltruje to, co sedí
 na foto / video / grafiku / marketing, a ukáže to ve webovém rozhraní ve stylu vhs.
 
 ## Rychlý start (na počítači)
@@ -33,6 +33,7 @@ Vše je v `config.json`:
 - `job_queries` – co se hledá na Jobs.cz / Prace.cz
 - `freelancer_categories` – kategorie na Freelancer.cz
 - `webtrh_cz` – kategorie poptávek na Webtrh.cz
+- `profesia_sk` – `true` zapne Profesia.sk (hledá podle `job_queries`)
 - `shoptet_cz` – `true` zapne poptávky z partneri.shoptet.cz
 - `include` / `exclude` – slova, která položku vybírají / vyřazují
 - profily: „VHS (firma)", „Německo/Rakousko", „OSVČ remote" (můžeš přidat další)
