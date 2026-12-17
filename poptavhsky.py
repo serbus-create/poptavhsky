@@ -160,6 +160,28 @@ def webtrh_cz(path):
         yield dict(source="Webtrh.cz", title=title, url=href, detail=snippet(title, t))
 
 
+def shoptet_cz():
+    # aktivní poptávky partnerského programu Shoptetu (všechny kategorie, stránkované)
+    seen = set()
+    for page in range(1, 6):
+        suffix = "" if page == 1 else f"strana/{page}/"
+        s = get(f"https://partneri.shoptet.cz/poptavky/{suffix}?filterby=active")
+        new = 0
+        for a in (s.select("a.request-thumbnail") if s else []):
+            href = a["href"].split("?")[0]
+            if href in seen:
+                continue
+            seen.add(href)
+            new += 1
+            title = clean((a.select_one(".request-thumbnail-title") or a).get_text())
+            cats = clean((a.select_one(".request-thumbnail-meta li") or a).get_text())
+            body = clean((a.select_one(".request-thumbnail-content") or a).get_text())
+            yield dict(source="Shoptet.cz", title=title, url=href,
+                       detail=clean(f"{cats}. {body}")[:260])
+        if not new:
+            break
+
+
 def dasauge_de():
     s = get("https://dasauge.de/jobs")
     seen = set()
@@ -250,6 +272,8 @@ def main():
             items += list(freelancermap_de("?query=" + quote_plus(q)))
         for path in prof.get("webtrh_cz", []):
             items += list(webtrh_cz(path))
+        if prof.get("shoptet_cz"):
+            items += list(shoptet_cz())
         if prof.get("dasauge"):
             items += list(dasauge_de())
         for it in items:
