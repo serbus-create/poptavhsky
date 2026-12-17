@@ -233,6 +233,9 @@ def extract_fields(detail):
 
 
 # ---------- filtr a skóre ----------
+REQUEST_SOURCES = {"Webtrh.cz", "Shoptet.cz", "Freelancer.cz"}  # poptávky, ne pracovní inzeráty
+
+
 def has_word(w, text):
     """Krátké výrazy (do 3 znaků: 3d, seo, ui, sap…) jen jako celé slovo, delší jako podřetězec."""
     w = w.strip()
@@ -244,8 +247,14 @@ def has_word(w, text):
 def evaluate(item, prof):
     """Vrátí skóre (0 = nezajímavé)."""
     title, text = item["title"].lower(), (item["title"] + " " + item["detail"]).lower()
-    if any(has_word(w.lower(), text) for w in prof.get("exclude", [])):
+    if any(has_word(w.lower(), text) for w in prof.get("exclude", []) + CFG.get("global_exclude", [])):
         return 0
+    # musí jít o tvůrčí obor: u inzerátů v titulku, u poptávek kdekoliv v textu
+    terms = CFG.get("relevant_terms", [])
+    if terms:
+        where = text if item["source"] in REQUEST_SOURCES else title
+        if not any(has_word(w.lower(), where) for w in terms):
+            return 0
     score = 0
     for w in prof["include"]:
         w = w.lower()
@@ -271,6 +280,13 @@ def main():
     rejected = json.loads(REJ.read_text(encoding="utf8")) if REJ.exists() else {}
     flt = CFG.get("freelancer_filter", {})
     fetched = 0
+    # uložené položky, které už nesplňují pravidla relevance, zahodíme
+    for u in list(store):
+        ok = [p for p in store[u]["profiles"] if p in CFG["profiles"] and evaluate(store[u], CFG["profiles"][p])]
+        if ok:
+            store[u]["profiles"] = ok
+        else:
+            del store[u]
     if flt:  # starší záznamy z Freelancer.cz, které neprošly kontrolou detailu, zahodíme
         store = {u: r for u, r in store.items() if r["source"] != "Freelancer.cz" or r.get("checked")}
 
